@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قعدة سمر</title>
+<style>
+:root{--bg:#fbf4e9;--fg:#3b2a1d;--card:#fff;--ac:#b5562b;--mu:#8a7766;--bd:#e6d6c0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1612;--fg:#f3e8da;--card:#2a201a;--ac:#e0824f;--mu:#a8957f;--bd:#43342a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1612;--fg:#f3e8da;--card:#2a201a;--ac:#e0824f;--mu:#a8957f;--bd:#43342a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.scr{height:100%;display:none;flex-direction:column}
+.scr.on{display:flex}
+#setup{align-items:center;overflow-y:auto;padding:14px 18px;gap:10px}
+h1{margin:4px 0;font-size:24px}
+#prev{width:130px;height:150px;background:var(--card);border-radius:18px;border:1px solid var(--bd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lb{font-size:13px;color:var(--mu);width:100%;text-align:center}
+.sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw.sel{border-color:var(--ac)}
+button.ch{padding:6px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:14px}
+button.ch.sel{border-color:var(--ac);color:var(--ac)}
+input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);min-width:0}
+.btn{padding:11px 18px;border-radius:14px;border:0;background:var(--ac);color:#fff;font:inherit;font-weight:600}
+.btn.o{background:var(--card);color:var(--ac);border:1px solid var(--ac)}
+#msg{color:var(--mu);font-size:13px;min-height:18px;text-align:center}
+#top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:8px}
+#dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9a227;margin-inline-end:6px}
+#dot.ok{background:#2f9e5b}
+#stage{flex:1;min-height:0;position:relative;background:#ecd9bc;overflow:hidden}
+#sc{width:100%;height:100%;display:block}
+.bub{position:absolute;left:50%;transform:translateX(-50%);max-width:78%;background:#fff;color:#3b2a1d;padding:8px 13px;border-radius:16px;font-size:15px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.2);word-break:break-word}
+#bp{top:3%}#bm{bottom:25%}
+#wt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#5a3a22;font-weight:600;padding:20px;pointer-events:none;background:rgba(236,217,188,.55)}
+.fl{position:absolute;left:50%;font-size:40px;animation:fl 2.2s ease-out forwards;pointer-events:none}
+@keyframes fl{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-90px)}}
+.fl.g{animation-name:gf;animation-duration:2.6s}
+@keyframes gf{from{opacity:1;transform:translate(-50%,0)}to{opacity:.2;transform:translate(-50%,-36vh)}}
+#pc,#mc,#inr,#pr,#mr{transform-box:view-box}
+#pc{transform:translate(235px,300px)}
+#mc{transform:translate(125px,470px)}
+#pc.sip{animation:sipP 2s ease-in-out}
+#mc.sip{animation:sipM 2s ease-in-out}
+@keyframes sipP{0%,100%{transform:translate(235px,300px)}40%,65%{transform:translate(190px,215px) scale(.9)}}
+@keyframes sipM{0%,100%{transform:translate(125px,470px)}40%,65%{transform:translate(180px,400px) scale(1.3)}}
+.ey{animation:bl 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.st{animation:stm 2s ease-in-out infinite}
+@keyframes stm{0%,100%{opacity:.2}50%{opacity:.9}}
+#inr{cursor:pointer;animation:pl 1s ease-in-out infinite;display:none}
+@keyframes pl{50%{transform:translate(180px,410px) scale(1.15)}}
+#bar{padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+#acts{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
+#acts button{flex:0 0 auto;padding:8px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:15px}
+#chat{display:flex;gap:8px}
+#chat input{flex:1}
+#lg{position:absolute;inset:0;background:var(--card);color:var(--fg);display:none;flex-direction:column;padding:12px;gap:6px;overflow-y:auto;z-index:5}
+#lg.on{display:flex}
+.m{padding:7px 11px;border-radius:12px;background:var(--bg);max-width:85%;font-size:15px;word-break:break-word}
+.m.me{align-self:flex-start;background:var(--ac);color:#fff}
+.m.pe{align-self:flex-end}
+</style></head><body>
+<div id="setup" class="scr on">
+<h1>☕ قعدة سمر</h1>
+<svg id="prev" viewBox="0 0 120 140"></svg>
+<input id="nm" placeholder="اسمك" maxlength="12">
+<div id="o-sk" class="row"><span class="lb">البشرة</span></div>
+<div id="o-st" class="row"><span class="lb">الشعر</span></div>
+<div id="o-hc" class="row"><span class="lb">لون الشعر</span></div>
+<div id="o-sh" class="row"><span class="lb">الهدوم</span></div>
+<div class="row"><button class="btn" id="mk">أعمل غرفة جديدة</button></div>
+<div class="row"><input id="code" placeholder="كود الغرفة" inputmode="numeric" maxlength="4" style="width:120px;text-align:center"><button class="btn o" id="jn">ادخل بالكود</button></div>
+<div id="msg"></div>
+</div>
+<div id="room" class="scr">
+<div id="top"><div><span id="dot"></span><span id="st">بانتظار صاحبك</span></div><div class="row"><button class="ch" id="cp">كود: <b id="cd"></b> 📋</button><button class="ch" id="lgb">💬 السجل</button></div></div>
+<div id="stage">
+<svg id="sc" viewBox="0 0 360 600" preserveAspectRatio="xMidYMid meet">
+<g id="bgd"></g>
+<g id="pg" style="transform:translate(90px,40px) scale(1.5)"></g>
+<path d="M-20 262Q180 230 380 262L380 600L-20 600Z" fill="#8a5a36"/><path d="M-20 262Q180 230 380 262" stroke="#a4703f" stroke-width="5" fill="none"/>
+<g id="pc"></g>
+<text id="pr" x="130" y="318" font-size="34" text-anchor="middle"></text>
+<g id="mc"></g>
+<text id="mr" x="235" y="490" font-size="34" text-anchor="middle"></text>
+<g id="mg" style="transform:translate(90px,500px) scale(1.5)"></g>
+<g id="inr" style="transform:translate(180px,410px)"><text font-size="50" text-anchor="middle">🌹</text></g>
+</svg>
+<div class="bub" id="bp"></div><div class="bub" id="bm"></div>
+<div id="wt">بانتظار صاحبك… ابعتله الكود</div>
+<div id="lg"></div>
+</div>
+<div id="bar"><div id="acts"></div>
+<div id="chat"><input id="tx" placeholder="اكتب رسالة…" maxlength="200"><button class="btn" id="sd">إرسال</button></div></div>
+</div>
+<script>
+const SB_URL="https://ryybqrkyhtczjirlojdf.supabase.co",SB_KEY="sb_publishable_6IJ2szBEz9SFQiawigFwYA_70n1OzZi"; // عند النشر على Vercel: حط رابط ومفتاح Supabase هنا
+const $=s=>document.querySelector(s);
+const SK=['#f6d5b8','#e8b98f','#c98e63','#9a6542','#5f3b26'],HC=['#2b1d14','#5a3a22','#a0522d','#d9b36c','#8e8e93','#c2185b','#3b5bdb'],SH=['#b5562b','#2f7d6b','#3b5bdb','#7a4fa3','#d9a31f','#444444','#d2506b'];
+const STY=[['short','قصير'],['long','طويل'],['hijab','طرحة'],['curly','كيرلي']];
+let me={sk:SK[1],hc:HC[0],sh:SH[1],st:'short'},name='',T=null,myS={},log=[],mycup='',first=true,seen={act:0,say:0,give:0},pAv='',takenRose=false;
+try{const s=JSON.parse(localStorage.getItem('hang-me')||'null');if(s){me=san(s.a);name=s.n||''}}catch(e){}
+function san(a){const h=/^#[0-9a-f]{6}$/i,d={sk:SK[1],hc:HC[0],sh:SH[1],st:'short'};a=a||{};return{sk:h.test(a.sk)?a.sk:d.sk,hc:h.test(a.hc)?a.hc:d.hc,sh:h.test(a.sh)?a.sh:d.sh,st:STY.some(x=>x[0]===a.st)?a.st:'short'}}
+function char(a,back){
+const{sk,hc,sh,st}=a;
+const body=`<path d="M14 140Q18 98 60 96Q102 98 106 140Z" fill="${sh}"/>`;
+let bk='';
+if(st==='long')bk=`<rect x="28" y="30" width="64" height="86" rx="30" fill="${hc}"/>`;
+if(st==='hijab')bk=`<path d="M24 62Q22 8 60 8Q98 8 96 62L104 132L16 132Z" fill="${hc}"/>`;
+if(st==='curly')bk=`<circle cx="60" cy="44" r="36" fill="${hc}"/><circle cx="34" cy="60" r="12" fill="${hc}"/><circle cx="86" cy="60" r="12" fill="${hc}"/>`;
+if(back){const top=st==='hijab'?`<path d="M22 70Q20 8 60 8Q100 8 98 70L104 132L16 132Z" fill="${hc}"/>`:`<ellipse cx="60" cy="46" rx="28" ry="32" fill="${hc}"/>`;return st==='long'?bk+body+top:body+top}
+const face=`<rect x="53" y="78" width="14" height="22" fill="${sk}"/><ellipse cx="60" cy="58" rx="26" ry="29" fill="${sk}"/>`;
+const fh=st==='hijab'?`<path d="M31 58Q31 26 60 26Q89 26 89 58Q80 42 60 42Q40 42 31 58Z" fill="${hc}"/>`:`<path d="M32 54Q30 20 60 20Q90 20 88 54Q78 36 60 36Q42 36 32 54Z" fill="${hc}"/>`;
+const ey=`<g fill="#2b1d14"><ellipse class="ey" cx="50" cy="60" rx="2.6" ry="3"/><ellipse class="ey" cx="70" cy="60" rx="2.6" ry="3"/></g><path d="M52 72Q60 79 68 72" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="43" cy="68" r="4" fill="#e58a8a" opacity=".35"/><circle cx="77" cy="68" r="4" fill="#e58a8a" opacity=".35"/>`;
+return st==='hijab'?body+bk+face+fh+ey:bk+body+face+fh+ey}
+function cup(t){if(!t)return'';const base='<ellipse cx="0" cy="14" rx="26" ry="7" fill="#e9e2d8"/>',stm='<path class="st" d="M-4-14q-4-8 0-14M5-14q-4-8 0-14" stroke="#fff" stroke-width="2" fill="none"/>';
+return t==='tea'?`${base}<path d="M-13-8L-11 14H11L13-8Z" fill="#d6a15a" stroke="#fff" stroke-opacity=".6"/>${stm}`:`${base}<path d="M-14-4H14L11 14H-11Z" fill="#fff"/><path d="M14 0q10 2 0 10" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="0" cy="-4" rx="14" ry="4" fill="#4a2a18"/>${stm}`}
+function anim(id){const e=$(id);e.classList.remove('sip');void e.getBoundingClientRect();e.classList.add('sip');setTimeout(()=>e.classList.remove('sip'),2100)}
+function prev(){$('#prev').innerHTML=char(me)}
+function opts(id,arr,key,sw){const box=$(id);arr.forEach(v=>{const val=sw?v:v[0],b=document.createElement('button');if(sw){b.className='sw';b.style.background=v}else{b.className='ch';b.textContent=v[1]}
+b.onclick=()=>{me[key]=val;mark();prev()};b.dataset.k=key;b.dataset.v=val;box.appendChild(b)})}
+function mark(){document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('sel',me[b.dataset.k]===b.dataset.v))}
+opts('#o-sk',SK,'sk',1);opts('#o-st',STY,'st',0);opts('#o-hc',HC,'hc',1);opts('#o-sh',SH,'sh',1);mark();prev();$('#nm').value=name;
+function toast(t){$('#msg').textContent=t}
+async function connect(code){
+const id=Math.random().toString(36).slice(2,8);let cb=()=>{};
+try{
+if(SB_URL&&SB_KEY){
+await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const ch=supabase.createClient(SB_URL,SB_KEY).channel('hang-'+code,{config:{presence:{key:id}}});let st={};
+ch.on('presence',{event:'sync'},()=>{const s=ch.presenceState(),k=Object.keys(s).filter(x=>x!==id)[0];cb(k?s[k][s[k].length-1]:null)});
+await new Promise(r=>ch.subscribe(s=>{if(s==='SUBSCRIBED')r()}));
+return{set(p){Object.assign(st,p);ch.track(st)},on(f){cb=f}}}
+const R=window.claude&&await claude.use('room');if(!R)return null;
+const r=await R.join('hang-'+code);
+r.onPeers(()=>{const o=r.peers().find(p=>!p.isMe);cb(o?o.presence:null)});
+return{set(p){r.presence(p)},on(f){cb=f}}
+}catch(e){return null}}
+function push(p){Object.assign(myS,p);T&&T.set(p)}
+async function enter(code){
+name=($('#nm').value||'').trim().slice(0,12)||'ضيف';
+try{localStorage.setItem('hang-me',JSON.stringify({a:me,n:name}))}catch(e){}
+toast('بتتوصل…');T=await connect(code);
+if(!T){toast('الاتصال مش متاح دلوقتي. افتح الصفحة من لينك المشاركة.');return}
+$('#setup').classList.remove('on');$('#room').classList.add('on');$('#cd').textContent=code;
+$('#mg').innerHTML=char(me,1);T.on(onPeer);
+push({n:name,a:me,cup:''});onPeer(null)}
+$('#mk').onclick=()=>enter(String(1000+Math.floor(Math.random()*9000)));
+$('#jn').onclick=()=>{const c=$('#code').value.trim();c.length===4?enter(c):toast('اكتب كود من 4 أرقام')};
+function bub(w,t){const e=$(w==='me'?'#bm':'#bp');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',6000)}
+function fl(w,e,g){const d=document.createElement('div');d.className='fl'+(g?' g':'');d.textContent=e;d.style.top=w==='peer'?'18%':'62%';$('#stage').appendChild(d);setTimeout(()=>d.remove(),2700)}
+function onPeer(p){
+const on=!!p;$('#dot').classList.toggle('ok',on);$('#wt').style.display=on?'none':'flex';
+if(!on){pm=false;updMus();$('#pg').innerHTML=`<g opacity=".25">${char({sk:'#bbbbbb',hc:'#999999',sh:'#aaaaaa',st:'short'})}</g>`;$('#st').textContent='بانتظار صاحبك';pAv='';return}
+$('#st').textContent=String(p.n||'ضيف').slice(0,12)+' موجود';
+const a=san(p.a),j=JSON.stringify(a);if(j!==pAv){pAv=j;$('#pg').innerHTML=char(a)}
+$('#pc').innerHTML=cup(p.cup==='tea'||p.cup==='coffee'?p.cup:'');$('#pr').textContent=p.rose?'🌹':'';if(p.bg&&p.bg!==curBg&&BG[p.bg])setBg(p.bg);pm=!!p.mus;updMus();
+const ac=p.act&&p.act.k||0,sy=p.say&&p.say.k||0,gv=p.give||0;
+if(first){seen={act:ac,say:sy,give:gv};first=false;return}
+if(ac>seen.act){seen.act=ac;if(p.act.t==='sip')anim('#pc');else if(p.act.t==='emo')fl('peer',String(p.act.e).slice(0,4))}
+if(sy>seen.say){seen.say=sy;const t=String(p.say.t).slice(0,200);bub('peer',t);log.push({w:'pe',t,n:String(p.n||'').slice(0,12)})}
+if(gv>seen.give){seen.give=gv;if(!takenRose)$('#inr').style.display='block';fl('peer','🌹',1)}}
+let curBg='home',AC=null,mt=null,pm=false;
+const BG={home:'<rect width="360" height="600" fill="#ecd9bc"/><rect x="36" y="40" width="74" height="92" rx="6" fill="#a9d3e8"/><path d="M73 40V132M36 86H110" stroke="#fff" stroke-width="4"/><circle cx="305" cy="60" r="30" fill="#ffe08a" opacity=".55"/><rect x="302" y="0" width="6" height="34" fill="#7a5a3a"/>',
+cafe:'<rect width="360" height="600" fill="#4a2f22"/><rect width="360" height="34" fill="#3a2418"/><rect x="8" y="110" width="78" height="6" fill="#8a5a36"/><rect x="282" y="110" width="70" height="6" fill="#8a5a36"/><rect x="14" y="84" width="10" height="26" rx="3" fill="#2f7d6b"/><rect x="32" y="90" width="10" height="20" rx="3" fill="#d9a31f"/><rect x="50" y="80" width="10" height="30" rx="3" fill="#b5562b"/><rect x="290" y="86" width="10" height="24" rx="3" fill="#7a4fa3"/><rect x="310" y="80" width="10" height="30" rx="3" fill="#2f7d6b"/><rect x="10" y="140" width="76" height="34" rx="8" fill="#222"/><text x="48" y="164" font-size="19" text-anchor="middle" fill="#ff7a9a" font-weight="700">CAFÉ</text><rect x="282" y="130" width="70" height="62" rx="4" fill="#2b3a33" stroke="#8a5a36" stroke-width="4"/><text x="317" y="158" font-size="14" text-anchor="middle" fill="#fff">قهوة ☕</text><text x="317" y="178" font-size="14" text-anchor="middle" fill="#fff">شاي 🍵</text>'+[60,180,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="46" stroke="#222"/><path d="M${x-18} 68Q${x} 34 ${x+18} 68Z" fill="#e0a43a"/><circle cx="${x}" cy="72" r="24" fill="#ffd27a" opacity=".25"/>`).join('')};
+function setBg(b){curBg=b;$('#bgd').innerHTML=BG[b];$('#stage').style.background=b==='cafe'?'#4a2f22':'#ecd9bc'}
+function scene(){const b=curBg==='home'?'cafe':'home';setBg(b);push({bg:b})}
+const CH=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[293.7,349.2,440,523.3],[196,246.9,293.7,349.2]];
+function chord(i){const t=AC.currentTime,c=CH[i%4];c.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.linearRampToValueAtTime(0,t+3.8);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+4)});const b=AC.createOscillator(),bg=AC.createGain();b.type='sine';b.frequency.value=c[0]/2;bg.gain.setValueAtTime(.12,t);bg.gain.linearRampToValueAtTime(0,t+3.8);b.connect(bg);bg.connect(AC.destination);b.start(t);b.stop(t+4)}
+function updMus(){const on=myS.mus||pm;if(on&&!mt){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();let i=0;chord(i++);mt=setInterval(()=>chord(i++),4000)}catch(e){}}else if(!on&&mt){clearInterval(mt);mt=null}}
+function music(){push({mus:!myS.mus});updMus();fl('me',myS.mus?'🎵':'🔇')}
+setBg('home');
+function drink(t){mycup=t;$('#mc').innerHTML=cup(t);anim('#mc');push({cup:t,act:{t:'sip',k:Date.now()}})}
+function emo(e){fl('me',e);push({act:{t:'emo',e,k:Date.now()}})}
+function give(){fl('me','🌹',1);push({give:Date.now()})}
+$('#inr').onclick=()=>{$('#inr').style.display='none';takenRose=true;$('#mr').textContent='🌹';fl('me','🥰');push({rose:true,act:{t:'emo',e:'🥰',k:Date.now()}})};
+[['🎵 مزيكا',()=>music()],['🏪 المكان',()=>scene()],['🍵 شاي',()=>drink('tea')],['☕ قهوة',()=>drink('coffee')],['🌹 ورد',give],['👋',()=>emo('👋')],['😊',()=>emo('😊')],['😂',()=>emo('😂')],['❤️',()=>emo('❤️')]].forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;$('#acts').appendChild(b)});
+function say(){const t=$('#tx').value.trim();if(!t)return;$('#tx').value='';bub('me',t);log.push({w:'me',t});push({say:{t,k:Date.now()}})}
+$('#sd').onclick=say;$('#tx').onkeydown=e=>{if(e.key==='Enter')say()};
+$('#lgb').onclick=()=>{const l=$('#lg');if(l.classList.toggle('on')){l.textContent='';if(!log.length)l.textContent='مفيش رسايل لسه';log.forEach(m=>{const d=document.createElement('div');d.className='m '+m.w;d.textContent=(m.w==='pe'&&m.n?m.n+': ':'')+m.t;l.appendChild(d)})}};
+$('#cp').onclick=()=>{const t='ادخل قعدة سمر بالكود '+$('#cd').textContent;try{navigator.share?navigator.share({text:t}):navigator.clipboard.writeText(t)}catch(e){}};
+</script></body></html>
