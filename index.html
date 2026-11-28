@@ -48,7 +48,7 @@ input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--b
 .st{animation:stm 2s ease-in-out infinite}
 @keyframes stm{0%,100%{opacity:.2}50%{opacity:.9}}
 #inr{cursor:pointer;animation:pl 1s ease-in-out infinite;display:none}
-@keyframes pl{50%{transform:translate(180px,410px) scale(1.15)}}
+@keyframes pl{50%{transform:translate(182px,352px) scale(1.15)}}
 #bar{padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
 #acts{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px}
 #acts button{flex:0 0 auto;padding:8px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit;font-size:15px}
@@ -59,6 +59,15 @@ input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--b
 .m{padding:7px 11px;border-radius:12px;background:var(--bg);max-width:85%;font-size:15px;word-break:break-word}
 .m.me{align-self:flex-start;background:var(--ac);color:#fff}
 .m.pe{align-self:flex-end}
+.br{transform-origin:60px 140px;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scaleY(1.025)}}
+.hd{transform-origin:60px 100px;animation:sw 7s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}
+.ir{animation:lk 6s infinite}
+@keyframes lk{0%,40%,100%{transform:translateX(0)}50%,70%{transform:translateX(1.4px)}80%,90%{transform:translateX(-1.4px)}}
+.mo{opacity:0;transform-box:fill-box;transform-origin:center}
+.talk .mo{animation:tk .28s infinite alternate}
+@keyframes tk{from{opacity:1;transform:scaleY(.3)}to{opacity:1;transform:scaleY(1.2)}}
 </style></head><body>
 <div id="setup" class="scr on">
 <h1>☕ قعدة سمر</h1>
@@ -79,12 +88,12 @@ input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--b
 <g id="bgd"></g>
 <g id="pg" style="transform:translate(90px,40px) scale(1.5)"></g>
 <path d="M-20 262Q180 230 380 262L380 600L-20 600Z" fill="#8a5a36"/><path d="M-20 262Q180 230 380 262" stroke="#a4703f" stroke-width="5" fill="none"/>
-<g id="pc"></g>
+<g id="pc"></g><g id="ha"></g>
 <text id="pr" x="130" y="318" font-size="34" text-anchor="middle"></text>
 <g id="mc"></g>
 <text id="mr" x="235" y="490" font-size="34" text-anchor="middle"></text>
-<g id="mg" style="transform:translate(90px,500px) scale(1.5)"></g>
-<g id="inr" style="transform:translate(180px,410px)"><text font-size="50" text-anchor="middle">🌹</text></g>
+<g id="mg" style="transform:translate(90px,500px) scale(1.5)"></g><g id="hb"></g>
+<g id="inr" style="transform:translate(182px,352px)"><text font-size="50" text-anchor="middle">🌹</text></g>
 </svg>
 <div class="bub" id="bp"></div><div class="bub" id="bm"></div>
 <div id="wt">بانتظار صاحبك… ابعتله الكود</div>
@@ -97,22 +106,27 @@ input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--b
 const SB_URL="https://ryybqrkyhtczjirlojdf.supabase.co",SB_KEY="sb_publishable_6IJ2szBEz9SFQiawigFwYA_70n1OzZi"; // عند النشر على Vercel: حط رابط ومفتاح Supabase هنا
 const $=s=>document.querySelector(s);
 const SK=['#f6d5b8','#e8b98f','#c98e63','#9a6542','#5f3b26'],HC=['#2b1d14','#5a3a22','#a0522d','#d9b36c','#8e8e93','#c2185b','#3b5bdb'],SH=['#b5562b','#2f7d6b','#3b5bdb','#7a4fa3','#d9a31f','#444444','#d2506b'];
-const STY=[['short','قصير'],['long','طويل'],['hijab','طرحة'],['curly','كيرلي']];
+const STY=[['short','قصير'],['long','طويل'],['hijab','طرحة'],['curly','كيرلي'],['beard','دقن']];
 let me={sk:SK[1],hc:HC[0],sh:SH[1],st:'short'},name='',T=null,myS={},log=[],mycup='',first=true,seen={act:0,say:0,give:0},pAv='',takenRose=false;
 try{const s=JSON.parse(localStorage.getItem('hang-me')||'null');if(s){me=san(s.a);name=s.n||''}}catch(e){}
 function san(a){const h=/^#[0-9a-f]{6}$/i,d={sk:SK[1],hc:HC[0],sh:SH[1],st:'short'};a=a||{};return{sk:h.test(a.sk)?a.sk:d.sk,hc:h.test(a.hc)?a.hc:d.hc,sh:h.test(a.sh)?a.sh:d.sh,st:STY.some(x=>x[0]===a.st)?a.st:'short'}}
+function sh_(c,k){const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(k>0?v+(255-v)*k:v*(1+k))));return'#'+((1<<24)|(f(n>>16)<<16)|(f(n>>8&255)<<8)|f(n&255)).toString(16).slice(1)}
+let cid=0;
 function char(a,back){
-const{sk,hc,sh,st}=a;
-const body=`<path d="M14 140Q18 98 60 96Q102 98 106 140Z" fill="${sh}"/>`;
+const{sk,hc,sh,st}=a,i='c'+(cid++),L=sh_(sk,.18),D=sh_(sk,-.22),HL=sh_(hc,.35),HD=sh_(hc,-.25),SL=sh_(sh,.2),SD=sh_(sh,-.25),S=`url(#${i}s)`,H=`url(#${i}h)`,B=`url(#${i}b)`;
+const df=`<defs><radialGradient id="${i}s" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${L}"/><stop offset=".7" stop-color="${sk}"/><stop offset="1" stop-color="${D}"/></radialGradient><linearGradient id="${i}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${HL}"/><stop offset=".5" stop-color="${hc}"/><stop offset="1" stop-color="${HD}"/></linearGradient><linearGradient id="${i}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SL}"/><stop offset="1" stop-color="${SD}"/></linearGradient></defs>`;
+const body=`<g class="br"><path d="M10 140Q14 100 44 96L60 104L76 96Q106 100 110 140Z" fill="${B}"/><path d="M44 96Q60 120 76 96L60 104Z" fill="${D}"/><path d="M44 96Q60 118 76 96" stroke="${SD}" stroke-width="2" fill="none"/><path d="M30 120Q34 108 44 104M90 120Q86 108 76 104" stroke="${SL}" stroke-width="2" opacity=".5" fill="none"/></g>`;
 let bk='';
-if(st==='long')bk=`<rect x="28" y="30" width="64" height="86" rx="30" fill="${hc}"/>`;
-if(st==='hijab')bk=`<path d="M24 62Q22 8 60 8Q98 8 96 62L104 132L16 132Z" fill="${hc}"/>`;
-if(st==='curly')bk=`<circle cx="60" cy="44" r="36" fill="${hc}"/><circle cx="34" cy="60" r="12" fill="${hc}"/><circle cx="86" cy="60" r="12" fill="${hc}"/>`;
-if(back){const top=st==='hijab'?`<path d="M22 70Q20 8 60 8Q100 8 98 70L104 132L16 132Z" fill="${hc}"/>`:`<ellipse cx="60" cy="46" rx="28" ry="32" fill="${hc}"/>`;return st==='long'?bk+body+top:body+top}
-const face=`<rect x="53" y="78" width="14" height="22" fill="${sk}"/><ellipse cx="60" cy="58" rx="26" ry="29" fill="${sk}"/>`;
-const fh=st==='hijab'?`<path d="M31 58Q31 26 60 26Q89 26 89 58Q80 42 60 42Q40 42 31 58Z" fill="${hc}"/>`:`<path d="M32 54Q30 20 60 20Q90 20 88 54Q78 36 60 36Q42 36 32 54Z" fill="${hc}"/>`;
-const ey=`<g fill="#2b1d14"><ellipse class="ey" cx="50" cy="60" rx="2.6" ry="3"/><ellipse class="ey" cx="70" cy="60" rx="2.6" ry="3"/></g><path d="M52 72Q60 79 68 72" stroke="#7a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="43" cy="68" r="4" fill="#e58a8a" opacity=".35"/><circle cx="77" cy="68" r="4" fill="#e58a8a" opacity=".35"/>`;
-return st==='hijab'?body+bk+face+fh+ey:bk+body+face+fh+ey}
+if(st==='long')bk=`<rect x="26" y="26" width="68" height="92" rx="32" fill="${H}"/>`;
+if(st==='hijab')bk=`<path d="M24 62Q22 8 60 8Q98 8 96 62L104 132L16 132Z" fill="${H}"/><path d="M38 44Q58 72 40 124M82 44Q62 72 80 124" stroke="${HD}" stroke-width="1.5" fill="none" opacity=".5"/>`;
+if(st==='curly')bk=`<circle cx="60" cy="44" r="36" fill="${H}"/><circle cx="34" cy="60" r="12" fill="${H}"/><circle cx="86" cy="60" r="12" fill="${H}"/>`;
+const g1=`<g class="hd">${bk}</g>`;
+if(back){const top=st==='hijab'?`<path d="M22 70Q20 8 60 8Q100 8 98 70L104 132L16 132Z" fill="${H}"/>`:`<ellipse cx="60" cy="46" rx="28" ry="32" fill="${H}"/><path d="M44 30Q60 22 76 30" stroke="${HL}" stroke-width="2" fill="none" opacity=".5"/>`;return df+(st==='long'?g1+body:body)+`<g class="hd">${top}</g>`}
+const eye=x=>`<g class="ey"><ellipse cx="${x}" cy="60" rx="5.5" ry="3.6" fill="#fff"/><g class="ir"><circle cx="${x}" cy="60" r="2.7" fill="#4a2f1b"/><circle cx="${x}" cy="60" r="1.2" fill="#000"/><circle cx="${x-1}" cy="59" r=".8" fill="#fff"/></g><path d="M${x-5.5} 60Q${x} 55.5 ${x+5.5} 60" stroke="${D}" stroke-width="1.4" fill="none"/></g>`;
+const fh=st==='hijab'?`<path d="M30 60Q28 22 60 22Q92 22 90 60Q82 38 60 38Q38 38 30 60Z" fill="${H}"/><path d="M34 50Q60 28 86 50" stroke="${HL}" stroke-width="1.6" fill="none" opacity=".4"/>`:`<path d="M31 58Q27 18 60 17Q93 18 89 58Q84 34 68 33Q52 38 40 36Q34 42 31 58Z" fill="${H}"/><path d="M40 28Q60 20 80 28M46 24Q62 18 76 26" stroke="${HL}" stroke-width="1.6" fill="none" opacity=".45"/>`;
+const beard=st==='beard'?`<path d="M35 64Q36 94 60 97Q84 94 85 64Q80 86 60 88Q40 86 35 64Z" fill="${H}"/>`:'';
+const face=`<g class="hd"><path d="M52 84H68V104H52Z" fill="${D}"/><ellipse cx="33" cy="60" rx="5" ry="8" fill="${S}"/><ellipse cx="87" cy="60" rx="5" ry="8" fill="${S}"/><path d="M33 52Q33 26 60 26Q87 26 87 52Q87 84 60 92Q33 84 33 52Z" fill="${S}"/><path d="M44 90Q60 98 76 90" stroke="${D}" stroke-width="3" opacity=".25" fill="none"/>${beard}<path d="M42 51Q49 47 56 50M64 50Q71 47 78 51" stroke="${HD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${eye(49)}${eye(71)}<path d="M60 60Q57 70 56 72Q60 75 64 72Q63 70 60 60" fill="none" stroke="${D}" stroke-width="1.5" opacity=".6"/><circle cx="42" cy="70" r="5" fill="#e58a8a" opacity=".22"/><circle cx="78" cy="70" r="5" fill="#e58a8a" opacity=".22"/><path d="M51 77Q60 83 69 77" stroke="#a24a44" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse class="mo" cx="60" cy="79" rx="5" ry="3.2" fill="#6b2323"/>${fh}</g>`;
+return df+(st==='hijab'?body+g1:g1+body)+face}
 function cup(t){if(!t)return'';const base='<ellipse cx="0" cy="14" rx="26" ry="7" fill="#e9e2d8"/>',stm='<path class="st" d="M-4-14q-4-8 0-14M5-14q-4-8 0-14" stroke="#fff" stroke-width="2" fill="none"/>';
 return t==='tea'?`${base}<path d="M-13-8L-11 14H11L13-8Z" fill="#d6a15a" stroke="#fff" stroke-opacity=".6"/>${stm}`:`${base}<path d="M-14-4H14L11 14H-11Z" fill="#fff"/><path d="M14 0q10 2 0 10" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="0" cy="-4" rx="14" ry="4" fill="#4a2a18"/>${stm}`}
 function anim(id){const e=$(id);e.classList.remove('sip');void e.getBoundingClientRect();e.classList.add('sip');setTimeout(()=>e.classList.remove('sip'),2100)}
@@ -125,7 +139,7 @@ function toast(t){$('#msg').textContent=t}
 async function connect(code){
 const id=Math.random().toString(36).slice(2,8);let cb=()=>{};
 try{
-if(SB_URL&&SB_KEY){
+if(SB_URL&&SB_KEY&&!window.claude){
 await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const ch=supabase.createClient(SB_URL,SB_KEY).channel('hang-'+code,{config:{presence:{key:id}}});let st={};
 ch.on('presence',{event:'sync'},()=>{const s=ch.presenceState(),k=Object.keys(s).filter(x=>x!==id)[0];cb(k?s[k][s[k].length-1]:null)});
@@ -151,15 +165,15 @@ function bub(w,t){const e=$(w==='me'?'#bm':'#bp');e.textContent=t;e.style.displa
 function fl(w,e,g){const d=document.createElement('div');d.className='fl'+(g?' g':'');d.textContent=e;d.style.top=w==='peer'?'18%':'62%';$('#stage').appendChild(d);setTimeout(()=>d.remove(),2700)}
 function onPeer(p){
 const on=!!p;$('#dot').classList.toggle('ok',on);$('#wt').style.display=on?'none':'flex';
-if(!on){pm=false;updMus();$('#pg').innerHTML=`<g opacity=".25">${char({sk:'#bbbbbb',hc:'#999999',sh:'#aaaaaa',st:'short'})}</g>`;$('#st').textContent='بانتظار صاحبك';pAv='';return}
+if(!on){pm=false;updMus();peerHand='rest';hmove('p',RT.p);$('#inr').style.display='none';$('#pg').innerHTML=`<g opacity=".25">${char({sk:'#bbbbbb',hc:'#999999',sh:'#aaaaaa',st:'short'})}</g>`;$('#st').textContent='بانتظار صاحبك';pAv='';return}
 $('#st').textContent=String(p.n||'ضيف').slice(0,12)+' موجود';
 const a=san(p.a),j=JSON.stringify(a);if(j!==pAv){pAv=j;$('#pg').innerHTML=char(a)}
-$('#pc').innerHTML=cup(p.cup==='tea'||p.cup==='coffee'?p.cup:'');$('#pr').textContent=p.rose?'🌹':'';if(p.bg&&p.bg!==curBg&&BG[p.bg])setBg(p.bg);pm=!!p.mus;updMus();
+$('#pc').innerHTML=cup(p.cup==='tea'||p.cup==='coffee'?p.cup:'');$('#pr').textContent=p.rose?'🌹':'';if(p.bg&&p.bg!==curBg&&BG[p.bg])setBg(p.bg);pm=!!p.mus;updMus();const ph=peerHand;peerHand=p.hand==='rose'||p.hand==='hold'?p.hand:'rest';hmove('p',peerHand==='rest'?RT.p:CT.p);pA=a;if(peerHand!=='rose')takenRose=false;$('#inr').style.display=peerHand==='rose'&&!takenRose?'block':'none';if(peerHand==='hold'&&ph!=='hold'&&!first)fl('peer','🤝');
 const ac=p.act&&p.act.k||0,sy=p.say&&p.say.k||0,gv=p.give||0;
 if(first){seen={act:ac,say:sy,give:gv};first=false;return}
 if(ac>seen.act){seen.act=ac;if(p.act.t==='sip')anim('#pc');else if(p.act.t==='emo')fl('peer',String(p.act.e).slice(0,4))}
-if(sy>seen.say){seen.say=sy;const t=String(p.say.t).slice(0,200);bub('peer',t);log.push({w:'pe',t,n:String(p.n||'').slice(0,12)})}
-if(gv>seen.give){seen.give=gv;if(!takenRose)$('#inr').style.display='block';fl('peer','🌹',1)}}
+if(sy>seen.say){seen.say=sy;const t=String(p.say.t).slice(0,200);bub('peer',t);talk(t);log.push({w:'pe',t,n:String(p.n||'').slice(0,12)})}
+}
 let curBg='home',AC=null,mt=null,pm=false;
 const BG={home:'<rect width="360" height="600" fill="#ecd9bc"/><rect x="36" y="40" width="74" height="92" rx="6" fill="#a9d3e8"/><path d="M73 40V132M36 86H110" stroke="#fff" stroke-width="4"/><circle cx="305" cy="60" r="30" fill="#ffe08a" opacity=".55"/><rect x="302" y="0" width="6" height="34" fill="#7a5a3a"/>',
 cafe:'<rect width="360" height="600" fill="#4a2f22"/><rect width="360" height="34" fill="#3a2418"/><rect x="8" y="110" width="78" height="6" fill="#8a5a36"/><rect x="282" y="110" width="70" height="6" fill="#8a5a36"/><rect x="14" y="84" width="10" height="26" rx="3" fill="#2f7d6b"/><rect x="32" y="90" width="10" height="20" rx="3" fill="#d9a31f"/><rect x="50" y="80" width="10" height="30" rx="3" fill="#b5562b"/><rect x="290" y="86" width="10" height="24" rx="3" fill="#7a4fa3"/><rect x="310" y="80" width="10" height="30" rx="3" fill="#2f7d6b"/><rect x="10" y="140" width="76" height="34" rx="8" fill="#222"/><text x="48" y="164" font-size="19" text-anchor="middle" fill="#ff7a9a" font-weight="700">CAFÉ</text><rect x="282" y="130" width="70" height="62" rx="4" fill="#2b3a33" stroke="#8a5a36" stroke-width="4"/><text x="317" y="158" font-size="14" text-anchor="middle" fill="#fff">قهوة ☕</text><text x="317" y="178" font-size="14" text-anchor="middle" fill="#fff">شاي 🍵</text>'+[60,180,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="46" stroke="#222"/><path d="M${x-18} 68Q${x} 34 ${x+18} 68Z" fill="#e0a43a"/><circle cx="${x}" cy="72" r="24" fill="#ffd27a" opacity=".25"/>`).join('')};
@@ -169,12 +183,26 @@ const CH=[[261.6,329.6,392,493.9],[220,261.6,329.6,392],[293.7,349.2,440,523.3],
 function chord(i){const t=AC.currentTime,c=CH[i%4];c.forEach(f=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.6);g.gain.linearRampToValueAtTime(0,t+3.8);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+4)});const b=AC.createOscillator(),bg=AC.createGain();b.type='sine';b.frequency.value=c[0]/2;bg.gain.setValueAtTime(.12,t);bg.gain.linearRampToValueAtTime(0,t+3.8);b.connect(bg);bg.connect(AC.destination);b.start(t);b.stop(t+4)}
 function updMus(){const on=myS.mus||pm;if(on&&!mt){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();let i=0;chord(i++);mt=setInterval(()=>chord(i++),4000)}catch(e){}}else if(!on&&mt){clearInterval(mt);mt=null}}
 function music(){push({mus:!myS.mus});updMus();fl('me',myS.mus?'🎵':'🔇')}
-setBg('home');
+const RT={p:[268,300],m:[276,528]},CT={p:[182,372],m:[181,386]},HP={p:{x:268,y:300,tx:268,ty:300,sx:234,sy:199},m:{x:276,y:528,tx:276,ty:528,sx:300,sy:640}};
+let myHand='rest',peerHand='rest',hT=0,pA=san(null);
+function hmove(w,r){HP[w].tx=r[0];HP[w].ty=r[1]}
+function arm(w,sl,sk,dy){const h=HP[w],y=h.y+dy,cx=(h.sx+h.x)/2+30,cy=(h.sy+y)/2,u=.72,px=(1-u)*(1-u)*h.sx+2*u*(1-u)*cx+u*u*h.x,py=(1-u)*(1-u)*h.sy+2*u*(1-u)*cy+u*u*y,d=w==='p'?-9:9;
+return`<path d="M${h.sx} ${h.sy}Q${cx} ${cy} ${h.x} ${y}" stroke="${sl}" stroke-width="20" stroke-linecap="round" fill="none"/><path d="M${px} ${py}L${h.x} ${y}" stroke="${sk}" stroke-width="15" stroke-linecap="round"/><circle cx="${h.x}" cy="${y}" r="11" fill="${sk}"/><ellipse cx="${h.x+d}" cy="${y-3}" rx="4" ry="6" fill="${sk}"/>`}
+function loop(){for(const w of['p','m']){const h=HP[w];h.x+=(h.tx-h.x)*.12;h.y+=(h.ty-h.y)*.12}
+const dy=Math.sin(Date.now()/600)*1.5;
+$('#ha').innerHTML=pAv?arm('p',pA.sh,pA.sk,dy):'';
+$('#hb').innerHTML=arm('m',me.sh,me.sk,-dy)+(myHand==='rose'?`<text x="${HP.m.x}" y="${HP.m.y-14}" font-size="34" text-anchor="middle">🌹</text>`:'')+(myHand==='hold'&&peerHand==='hold'?'<text x="180" y="350" font-size="28" text-anchor="middle">💞</text>':'');
+requestAnimationFrame(loop)}
+function sethand(h){myHand=h;hmove('m',h==='rest'?RT.m:CT.m);push({hand:h});clearTimeout(hT);if(h!=='rest')hT=setTimeout(()=>sethand('rest'),h==='rose'?7000:12000)}
+function holdh(){sethand(myHand==='hold'?'rest':'hold')}
+function talk(t){const g=$('#pg');g.classList.add('talk');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('talk'),Math.min(4000,t.length*80+700))}
+$('#ha').onclick=()=>{if(peerHand==='hold'&&myHand!=='hold')holdh()};
+setBg('home');loop();
 function drink(t){mycup=t;$('#mc').innerHTML=cup(t);anim('#mc');push({cup:t,act:{t:'sip',k:Date.now()}})}
 function emo(e){fl('me',e);push({act:{t:'emo',e,k:Date.now()}})}
-function give(){fl('me','🌹',1);push({give:Date.now()})}
-$('#inr').onclick=()=>{$('#inr').style.display='none';takenRose=true;$('#mr').textContent='🌹';fl('me','🥰');push({rose:true,act:{t:'emo',e:'🥰',k:Date.now()}})};
-[['🎵 مزيكا',()=>music()],['🏪 المكان',()=>scene()],['🍵 شاي',()=>drink('tea')],['☕ قهوة',()=>drink('coffee')],['🌹 ورد',give],['👋',()=>emo('👋')],['😊',()=>emo('😊')],['😂',()=>emo('😂')],['❤️',()=>emo('❤️')]].forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;$('#acts').appendChild(b)});
+function give(){sethand(myHand==='rose'?'rest':'rose');if(myHand==='rose')fl('me','🌹',1)}
+$('#inr').onclick=()=>{$('#inr').style.display='none';takenRose=true;hmove('p',RT.p);$('#mr').textContent='🌹';fl('me','🥰');push({rose:true,act:{t:'emo',e:'🥰',k:Date.now()}})};
+[['🎵 مزيكا',()=>music()],['🏪 المكان',()=>scene()],['🍵 شاي',()=>drink('tea')],['☕ قهوة',()=>drink('coffee')],['🌹 مد الوردة',give],['🤝 امسك إيده',()=>holdh()],['👋',()=>emo('👋')],['😊',()=>emo('😊')],['😂',()=>emo('😂')],['❤️',()=>emo('❤️')]].forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;$('#acts').appendChild(b)});
 function say(){const t=$('#tx').value.trim();if(!t)return;$('#tx').value='';bub('me',t);log.push({w:'me',t});push({say:{t,k:Date.now()}})}
 $('#sd').onclick=say;$('#tx').onkeydown=e=>{if(e.key==='Enter')say()};
 $('#lgb').onclick=()=>{const l=$('#lg');if(l.classList.toggle('on')){l.textContent='';if(!log.length)l.textContent='مفيش رسايل لسه';log.forEach(m=>{const d=document.createElement('div');d.className='m '+m.w;d.textContent=(m.w==='pe'&&m.n?m.n+': ':'')+m.t;l.appendChild(d)})}};
